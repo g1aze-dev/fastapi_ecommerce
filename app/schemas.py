@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-
+from datetime import datetime
 
 class CreateProduct(BaseModel):
     name: str
@@ -27,6 +27,18 @@ class Token(BaseModel):
     access_token: str
     token_type: str
 
-class CreateReview:
-    comment : str
-    grade : float
+class ReviewCreate(BaseModel):
+    comment: str
+    grade: float
+
+class ReviewResponse(BaseModel):
+    id: int
+    user_id: int
+    product_id: int
+    comment: str
+    grade: float
+    comment_date: datetime
+    is_active: bool
+    
+    class Config:
+        from_attributes = True
